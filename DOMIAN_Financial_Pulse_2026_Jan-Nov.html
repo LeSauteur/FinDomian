@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>DOMIAN | Financial Pulse 2026</title>
+<style>
+:root{
+  --bg:#070b12;--panel:#0e1623;--panel2:#111c2b;--panel3:#0a111c;
+  --line:rgba(151,174,205,.14);--line2:rgba(151,174,205,.24);
+  --text:#e9f0f8;--muted:#8d9db2;--muted2:#64758c;
+  --green:#42d7a6;--green2:#1cae83;--cyan:#68baff;--blue:#6c8cff;
+  --amber:#f1bd66;--red:#ff7188;--purple:#b69aff;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  --sans:Inter,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--text);font-family:var(--sans);line-height:1.45;
+  background:
+    radial-gradient(900px 520px at 85% -10%,rgba(38,113,139,.19),transparent 65%),
+    radial-gradient(700px 420px at -15% 28%,rgba(49,72,129,.16),transparent 70%),
+    var(--bg);
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.shell{max-width:1580px;margin:0 auto;padding:24px 28px 64px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:4px 0 22px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,#5ee2b5,#197e80);box-shadow:0 0 28px rgba(66,215,166,.18);position:relative}
+.brand-mark:before,.brand-mark:after{content:"";position:absolute;background:#06131a;border-radius:2px}
+.brand-mark:before{width:4px;height:19px;left:10px;top:8px;transform:skew(-22deg)}
+.brand-mark:after{width:4px;height:13px;left:19px;top:11px;transform:skew(-22deg)}
+.brand-name{font-weight:800;letter-spacing:.16em;font-size:13px}
+.brand-sub{font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:.15em;margin-top:3px}
+.top-meta{display:flex;align-items:center;gap:10px;color:var(--muted);font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.live-dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green)}
+.top-tag{padding:7px 10px;border:1px solid var(--line);border-radius:7px;background:rgba(255,255,255,.025)}
+.hero{display:grid;grid-template-columns:1.4fr .6fr;gap:28px;align-items:end;padding:38px 0 25px}
+.eyebrow{font:10px var(--mono);letter-spacing:.2em;color:var(--green);text-transform:uppercase;margin-bottom:12px}
+h1{font-size:clamp(34px,5vw,62px);line-height:.98;letter-spacing:-.055em;margin:0;font-weight:720}
+h1 span{color:#8ea3bc}
+.hero-copy{max-width:760px;color:var(--muted);font-size:14px;margin:18px 0 0}
+.hero-side{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hero-chip{padding:14px 15px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(20,33,49,.92),rgba(10,17,28,.85));border-radius:12px}
+.hero-chip small{display:block;color:var(--muted);font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.hero-chip strong{display:block;font:600 19px var(--mono);margin-top:7px;letter-spacing:-.04em}
+.hero-chip .up{color:var(--green)}
+.notice{display:flex;align-items:flex-start;gap:13px;padding:14px 16px;border:1px solid rgba(241,189,102,.28);background:linear-gradient(90deg,rgba(241,189,102,.09),rgba(241,189,102,.025));border-radius:12px;margin:6px 0 24px}
+.notice-icon{color:var(--amber);font-size:18px;line-height:1}
+.notice strong{display:block;font-size:12px;letter-spacing:.03em}
+.notice p{margin:4px 0 0;color:#aab5c5;font-size:11px;line-height:1.55}
+.section{margin-top:28px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:14px}
+.section-title{display:flex;align-items:center;gap:10px}
+.section-no{font:10px var(--mono);color:var(--green);letter-spacing:.12em}
+h2{font-size:18px;letter-spacing:-.025em;margin:0;font-weight:650}
+.section-sub{font-size:11px;color:var(--muted);margin-top:4px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{position:relative;overflow:hidden;padding:18px 19px 16px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,rgba(18,29,44,.95),rgba(10,17,28,.95));min-height:130px}
+.kpi:after{content:"";position:absolute;width:120px;height:120px;right:-44px;top:-60px;border-radius:50%;background:var(--glow,rgba(66,215,166,.08));filter:blur(8px)}
+.kpi-label{font:9px var(--mono);color:var(--muted);letter-spacing:.15em;text-transform:uppercase}
+.kpi-value{font:600 clamp(21px,2.1vw,30px) var(--mono);letter-spacing:-.06em;margin:13px 0 7px;position:relative;z-index:1;white-space:nowrap}
+.kpi-note{font-size:11px;color:var(--muted);position:relative;z-index:1}
+.kpi-note b{color:var(--text);font-weight:600}
+.kpi.green{--glow:rgba(66,215,166,.12)}.kpi.cyan{--glow:rgba(104,186,255,.13)}.kpi.amber{--glow:rgba(241,189,102,.12)}.kpi.red{--glow:rgba(255,113,136,.1)}
+.kpi.green .kpi-value{color:var(--green)}.kpi.cyan .kpi-value{color:var(--cyan)}.kpi.amber .kpi-value{color:var(--amber)}.kpi.red .kpi-value{color:#ff9baa}
+.grid-two{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
+.panel{border:1px solid var(--line);border-radius:16px;background:linear-gradient(155deg,rgba(16,26,40,.97),rgba(9,15,25,.97));overflow:hidden}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:17px 18px 8px}
+.panel-title{font-size:13px;font-weight:650}
+.panel-kicker{font:9px var(--mono);letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-top:4px}
+.panel-side{font:10px var(--mono);color:var(--muted);text-align:right}
+.chart-box{padding:0 12px 12px;min-height:300px}
+.chart-box svg{width:100%;height:auto;display:block;overflow:visible}
+.chart-legend{display:flex;gap:15px;flex-wrap:wrap;padding:0 20px 15px;color:var(--muted);font-size:10px}
+.legend-item{display:flex;align-items:center;gap:7px}
+.legend-line{width:18px;height:3px;border-radius:2px;display:inline-block}
+.legend-dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+.insights{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.insight{padding:15px 16px;border:1px solid var(--line);border-radius:13px;background:rgba(14,22,35,.76)}
+.insight-label{font:9px var(--mono);letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.insight-value{font:600 20px var(--mono);margin:7px 0 4px;letter-spacing:-.04em}
+.insight p{font-size:11px;color:var(--muted);margin:0}
+.positive{color:var(--green)}.negative{color:var(--red)}.neutral{color:var(--amber)}
+.trend-layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:12px}
+.trend-panel{min-width:0}
+.metric-tabs{display:flex;gap:5px;flex-wrap:wrap}
+.metric-tabs button,.small-btn{border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.025);color:var(--muted);padding:7px 10px;font-size:10px}
+.metric-tabs button.active,.small-btn.active{color:var(--text);border-color:rgba(66,215,166,.5);background:rgba(66,215,166,.1)}
+.picker{padding:15px;border:1px solid var(--line);border-radius:15px;background:rgba(13,21,33,.88)}
+.picker-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.picker-head strong{font-size:12px}
+.picker-search{width:100%;border:1px solid var(--line);background:#080f19;color:var(--text);border-radius:8px;padding:9px 10px;font-size:11px;outline:none}
+.picker-search:focus,.table-search:focus{border-color:rgba(104,186,255,.55)}
+.picker-actions{display:flex;gap:6px;margin:9px 0}
+.picker-actions button{flex:1}
+.office-list{display:grid;gap:4px;max-height:270px;overflow:auto;padding-right:3px}
+.office-option{display:flex;align-items:flex-start;gap:8px;padding:6px 7px;border-radius:7px;color:#b8c5d5;font-size:10px;cursor:pointer}
+.office-option:hover{background:rgba(255,255,255,.04)}
+.office-option input{accent-color:var(--green);margin:2px 0 0}
+.office-option small{display:block;color:var(--muted2);font-size:9px;margin-top:1px}
+.picker-foot{font:9px var(--mono);color:var(--muted2);margin-top:9px}
+.table-tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.table-search{width:240px;max-width:100%;border:1px solid var(--line);background:#080f19;color:var(--text);border-radius:8px;padding:9px 10px;font-size:11px;outline:none}
+.table-wrap{overflow:auto;max-height:650px;border-top:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;min-width:920px;font-size:11px}
+thead th{position:sticky;top:0;z-index:2;background:#111c2b;color:#8798ad;text-align:left;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:12px 13px;border-bottom:1px solid var(--line2);white-space:nowrap}
+thead th button{border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;padding:0}
+tbody td{padding:10px 13px;border-bottom:1px solid rgba(151,174,205,.075);white-space:nowrap}
+tbody tr{cursor:pointer;transition:background .12s}
+tbody tr:hover{background:rgba(104,186,255,.055)}
+tbody tr.manual-row{background:rgba(241,189,102,.055)}
+tbody tr.manual-row:hover{background:rgba(241,189,102,.1)}
+td.owner{font-weight:600;color:#dce7f3}
+td.office{color:#a7b5c7;max-width:310px;overflow:hidden;text-overflow:ellipsis}
+td.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.tag{display:inline-block;padding:3px 6px;border-radius:5px;font:8px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.tag.manual{color:var(--amber);border:1px solid rgba(241,189,102,.35);background:rgba(241,189,102,.08)}
+.tag.fired{color:#a1adbd;border:1px solid rgba(151,174,205,.22)}
+.tag.partial{color:var(--cyan);border:1px solid rgba(104,186,255,.3);background:rgba(104,186,255,.06)}
+.tag.check{color:var(--green);border:1px solid rgba(66,215,166,.3)}
+.month-table{min-width:760px}
+.month-table tbody tr:last-child{background:rgba(66,215,166,.055)}
+.month-table td:first-child{font-weight:650}
+.data-notes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.note-card{padding:16px;border:1px solid var(--line);border-radius:14px;background:rgba(13,21,33,.8)}
+.note-card h3{font-size:12px;margin:0 0 8px}
+.note-card p,.note-card li{font-size:10px;color:var(--muted);line-height:1.65}
+.note-card p{margin:0}
+.note-card ul{margin:7px 0 0;padding-left:17px}
+.code-ref{font-family:var(--mono);color:#c6d5e7;font-size:10px;word-break:break-word}
+.footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px 0 0;margin-top:28px;border-top:1px solid var(--line);font:9px var(--mono);letter-spacing:.08em;color:var(--muted2)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border-radius:7px;border:1px solid var(--line);background:rgba(255,255,255,.025);font:9px var(--mono);color:var(--muted)}
+.pill i{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.small-muted{font-size:10px;color:var(--muted)}
+@media(max-width:1100px){
+  .grid-two{grid-template-columns:1fr}
+  .trend-layout{grid-template-columns:1fr}
+  .office-list{grid-template-columns:repeat(2,1fr);max-height:220px}
+}
+@media(max-width:760px){
+  .shell{padding:16px 13px 42px}
+  .hero{grid-template-columns:1fr;padding:27px 0 20px}
+  .hero-side{max-width:500px}
+  .top-meta{font-size:8px;gap:6px}
+  .top-tag{display:none}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .kpi{padding:14px;min-height:116px}
+  .kpi-value{font-size:20px}
+  .insights{grid-template-columns:1fr}
+  .data-notes{grid-template-columns:1fr}
+  .section-head{align-items:flex-start;flex-direction:column}
+  .panel-head{flex-direction:column}
+  .panel-side{text-align:left}
+  .chart-box{min-height:230px;padding:0 4px 8px}
+}
+@media(max-width:420px){
+  .kpis{grid-template-columns:1fr 1fr;gap:7px}
+  .kpi-value{font-size:17px}
+  .hero-chip strong{font-size:16px}
+  .office-list{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark"></div>
+      <div><div class="brand-name">DOMIAN</div><div class="brand-sub">FINANCIAL PULSE / 2026</div></div>
+    </div>
+    <div class="top-meta"><span class="live-dot"></span><span>DATA WINDOW · JAN—NOV 2026</span><span class="top-tag">LOCAL REPORT / RUB</span></div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">OPERATING PERFORMANCE / CONSOLIDATED VIEW</div>
+      <h1>Оборот и роялти<br><span>в динамике</span></h1>
+      <p class="hero-copy">Консолидированный срез офисов за январь–ноябрь 2026 года. Оборот, начисленное роялти до корректировки юридического отдела, чистое роялти и индивидуальные тренды офисов.</p>
+    </div>
+    <div class="hero-side">
+      <div class="hero-chip"><small>Период</small><strong>11 / 12 мес.</strong></div>
+      <div class="hero-chip"><small>Офисных строк</small><strong>55</strong></div>
+      <div class="hero-chip"><small>Оборот ноября</small><strong id="heroNov">—</strong></div>
+      <div class="hero-chip"><small>Изменение к январю</small><strong class="up" id="heroGrowth">—</strong></div>
+    </div>
+  </section>
+
+  <div class="notice">
+    <div class="notice-icon">⚑</div>
+    <div>
+      <strong>ТЕРКИН · ВРЕМЕННОЕ ОБНУЛЕНИЕ ДАННЫХ</strong>
+      <p>Оборот, роялти до юридического отдела и чистое роялти по строке «Западный Олимп, Волгодонск» принудительно установлены в 0 за все месяцы. Эти значения не входят в агрегированные итоги. Место ручной замены указано в разделе «Источники и контроль».</p>
+    </div>
+  </div>
+
+  <section class="section" id="overview">
+    <div class="section-head">
+      <div><div class="section-title"><span class="section-no">00 /</span><h2>Сводные показатели</h2></div><div class="section-sub">Сумма за 11 месяцев, без строки Теркина</div></div>
+      <span class="pill"><i></i> SOURCE RECONCILED</span>
+    </div>
+    <div class="kpis">
+      <article class="kpi green"><div class="kpi-label">Оборот · YTD</div><div class="kpi-value" id="kpiTurnover">—</div><div class="kpi-note" id="kpiTurnoverNote">—</div></article>
+      <article class="kpi cyan"><div class="kpi-label">Роялти до юр. отдела</div><div class="kpi-value" id="kpiGross">—</div><div class="kpi-note" id="kpiGrossNote">—</div></article>
+      <article class="kpi green"><div class="kpi-label">Чистое роялти</div><div class="kpi-value" id="kpiNet">—</div><div class="kpi-note" id="kpiNetNote">—</div></article>
+      <article class="kpi amber"><div class="kpi-label">Корректировка юр. отдела</div><div class="kpi-value" id="kpiLegal">—</div><div class="kpi-note" id="kpiLegalNote">—</div></article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div><div class="section-title"><span class="section-no">01 /</span><h2>Динамика компании</h2></div><div class="section-sub">Месячный оборот и его движение относительно предыдущего периода</div></div>
+      <span class="pill">TURNOVER / ₽</span>
+    </div>
+    <div class="grid-two">
+      <article class="panel">
+        <div class="panel-head"><div><div class="panel-title">Оборот офисов по месяцам</div><div class="panel-kicker">MONTHLY VOLUME · JAN—NOV</div></div><div class="panel-side" id="turnoverPeak">—</div></div>
+        <div class="chart-box" id="turnoverChart"></div>
+        <div class="chart-legend"><span class="legend-item"><i class="legend-dot" style="background:var(--green)"></i>Оборот</span><span class="legend-item"><i class="legend-line" style="background:var(--cyan)"></i>Среднее за 3 месяца</span></div>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><div><div class="panel-title">Роялти: начислено и чистое</div><div class="panel-kicker">GROSS VS NET · ₽</div></div><div class="panel-side" id="royaltySpread">—</div></div>
+        <div class="chart-box" id="royaltyChart"></div>
+        <div class="chart-legend"><span class="legend-item"><i class="legend-line" style="background:var(--cyan)"></i>До юр. отдела</span><span class="legend-item"><i class="legend-line" style="background:var(--green)"></i>Чистое роялти</span></div>
+      </article>
+    </div>
+    <div class="insights">
+      <article class="insight"><div class="insight-label">Пиковый месяц</div><div class="insight-value" id="peakMonth">—</div><p id="peakText">—</p></article>
+      <article class="insight"><div class="insight-label">Ноябрь к октябрю</div><div class="insight-value" id="novVsOct">—</div><p id="novVsOctText">—</p></article>
+      <article class="insight"><div class="insight-label">Концентрация оборота</div><div class="insight-value" id="topShare">—</div><p id="topShareText">—</p></article>
+    </div>
+  </section>
+
+  <section class="section" id="office-trends">
+    <div class="section-head">
+      <div><div class="section-title"><span class="section-no">02 /</span><h2>Тренды по офисам</h2></div><div class="section-sub">Выбирайте офисы и переключайте показатель. До 10 линий одновременно.</div></div>
+      <span class="pill">OFFICE PERFORMANCE</span>
+    </div>
+    <div class="trend-layout">
+      <article class="panel trend-panel">
+        <div class="panel-head">
+          <div><div class="panel-title">Сравнение динамики выбранных офисов</div><div class="panel-kicker" id="officeMetricCaption">TURNOVER · ₽</div></div>
+          <div class="metric-tabs" id="metricTabs">
+            <button class="active" data-metric="turnover">Оборот</button>
+            <button data-metric="gross">Роялти до юр.</button>
+            <button data-metric="net">Чистое роялти</button>
+          </div>
+        </div>
+        <div class="chart-box" id="officeChart"></div>
+        <div class="chart-legend" id="officeLegend"></div>
+      </article>
+      <aside class="picker">
+        <div class="picker-head"><strong>Выбор офисов</strong><span class="small-muted" id="selectedCount">8 / 10</span></div>
+        <input id="officeSearch" class="picker-search" placeholder="Поиск по собственнику или офису">
+        <div class="picker-actions"><button class="small-btn" id="topOffices">ТОП-8</button><button class="small-btn" id="clearOffices">Сбросить</button></div>
+        <div class="office-list" id="officeList"></div>
+        <div class="picker-foot">Клик по строке в рейтинге ниже оставит на графике только этот офис.</div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="ranking">
+    <div class="section-head">
+      <div><div class="section-title"><span class="section-no">03 /</span><h2>Рейтинг и детализация офисов</h2></div><div class="section-sub">Итог за январь–ноябрь. Нажмите на строку, чтобы открыть её тренд.</div></div>
+      <div class="table-tools"><input id="tableSearch" class="table-search" placeholder="Найти собственника или офис"><span class="pill" id="officeCount">55 офисов</span></div>
+    </div>
+    <article class="panel">
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Собственник</th><th>Офис</th>
+            <th><button data-sort="turnover">Оборот YTD ↓</button></th>
+            <th><button data-sort="gross">Роялти до юр.</button></th>
+            <th><button data-sort="net">Чистое роялти</button></th>
+            <th><button data-sort="nov">Ноябрь</button></th>
+            <th>Статус данных</th>
+          </tr></thead>
+          <tbody id="officeTable"></tbody>
+        </table>
+      </div>
+    </article>
+  </section>
+
+  <section class="section" id="monthly">
+    <div class="section-head">
+      <div><div class="section-title"><span class="section-no">04 /</span><h2>Помесячная сводка</h2></div><div class="section-sub">Все офисы вместе, без Теркина. Корректировка юр. отдела показана отдельно.</div></div>
+      <span class="pill">MONTHLY LEDGER</span>
+    </div>
+    <article class="panel">
+      <div class="table-wrap">
+        <table class="month-table">
+          <thead><tr><th>Месяц</th><th style="text-align:right">Оборот</th><th style="text-align:right">Роялти до юр.</th><th style="text-align:right">Юр. отдел</th><th style="text-align:right">Чистое роялти</th><th style="text-align:right">Оборот к пред. мес.</th></tr></thead>
+          <tbody id="monthTable"></tbody>
+        </table>
+      </div>
+    </article>
+  </section>
+
+  <section class="section" id="sources">
+    <div class="section-head">
+      <div><div class="section-title"><span class="section-no">05 /</span><h2>Источники и контроль</h2></div><div class="section-sub">Правила сборки, ручные исключения и места для последующего обновления</div></div>
+      <span class="pill"><i></i> CONTROL NOTES</span>
+    </div>
+    <div class="data-notes">
+      <article class="note-card">
+        <h3>Источники данных</h3>
+        <ul>
+          <li>Январь–октябрь: <span class="code-ref">ГОДОВОЙ РОЯЛТИ ОБОРОТ 2026.xlsx</span>, лист <span class="code-ref">сводная 2026</span>, месячные блоки D:AQ.</li>
+          <li>Ноябрь: <span class="code-ref">Роялти в кассу Ноябрь.xlsx</span>, лист <span class="code-ref">Лист1</span>, строки 2–53.</li>
+          <li>Ноябрьские строки сверены с итоговой строкой 54: оборот, роялти до юр. отдела, корректировка и чистое роялти сходятся.</li>
+          <li>Годовые итоги исходной книги не использовались: они содержат данные только по октябрь включительно. Декабрь не включён, так как значения отсутствуют.</li>
+        </ul>
+      </article>
+      <article class="note-card">
+        <h3>Теркин: где менять вручную</h3>
+        <p>Сейчас по «Западный Олимп, Волгодонск» все 4 показателя (оборот, роялти до юр. отдела, юр. отдел, чистое роялти) установлены в 0 за январь–ноябрь. Строка исключена из суммарной динамики по исходному указанию.</p>
+        <ul>
+          <li>Годовая книга: лист <span class="code-ref">сводная 2026</span>, строка <b>9</b>, месячные блоки D:AU.</li>
+          <li>Ноябрьская ведомость: лист <span class="code-ref">Лист1</span>, строка <b>7</b>.</li>
+          <li>После ручной замены исходных данных дашборд нужно пересобрать.</li>
+        </ul>
+      </article>
+      <article class="note-card">
+        <h3>Сопоставление ноября</h3>
+        <ul>
+          <li>Князев, Баев и Котовская отсутствуют в ноябрьской ведомости. По предоставленному уточнению они уволены, поэтому ноябрь в тренде показан как 0; исторические данные до октября сохранены.</li>
+          <li>Гуков: ноябрьская строка содержит только «Аксай Центральный». «Нариманова» отдельно не отражена. Ноябрьское значение не следует трактовать как подтверждённую сумму сразу по двум офисам.</li>
+          <li>Титовский и Хлюстина сопоставлены по собственнику: в ноябрьском источнике названия офисов записаны в сокращённом/отличающемся виде.</li>
+        </ul>
+      </article>
+      <article class="note-card">
+        <h3>Методика расчёта</h3>
+        <ul>
+          <li>Чистое роялти = роялти до юр. отдела + корректировка юридического отдела.</li>
+          <li>Пустые значения в месячных ячейках трактуются как 0. Отсутствие строки в ноябрьском источнике отмечено отдельно.</li>
+          <li>Суммы агрегированы по строкам офисов. Значения для показа округляются до копеек, исходные значения в источниках не изменялись.</li>
+          <li>Отчёт показывает фактические данные источников и не содержит прогноза на декабрь.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <footer class="footer"><span>DOMIAN / FINANCIAL PULSE 2026</span><span>JAN—NOV · RUB · LOCAL HTML · NO EXTERNAL LIBRARIES</span><span>Сформировано по предоставленным Excel-файлам</span></footer>
+</div>
+
+<script>
+const DATA = {"months":["Янв","Фев","Мар","Апр","Май","Июн","Июл","Авг","Сен","Окт","Ноя"],"monthFull":["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь"],"offices":[{"owner":"Панасенко","office":"Премьер","sourceRow":4,"manual":false,"m":[[836029.0,41801.450000000004,8742.0,50543.450000000004],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[1135045.0,56752.25,-7682.75,49069.5],[462470.0,27748.0,-475.0,27273.0],[573647.0,31551.0,7295.0,38846.0],[650878.0,42307.0,5428.0,47735.0],[360260.0,25218.0,7205.0,32423.0],[635005.0,34925.0,7488.0,42413.0],[690937.0,41456.0,-3290.0,38166.0],[477726.0,31052.190000000002,1797.0,32849.19]],"note":"Из ноябрьской ведомости"},{"owner":"Панасенко","office":"Зап 2","sourceRow":5,"manual":false,"m":[[230000.0,11500.0,-2800.0,8700.0],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[400000.0,20000.0,-6200.0,13800.0],[0.0,0.0,0.0,0.0],[215000.0,11825.0,-8050.0,3775.0],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[700000.0,38500.0,-13400.0,25100.0],[220000.0,13200.0,-2900.0,10300.0],[220000.0,14300.0,-2900.0,11400.0]],"note":"Из ноябрьской ведомости"},{"owner":"Курмак","office":"Батайск 1","sourceRow":6,"manual":false,"m":[[536000.0,26800.0,-4840.0,21960.0],[0.0,0.0,0.0,0.0],[424421.0,29709.0,-2600.0,27109.0],[250000.0,12500.0,-7700.0,4800.0],[305000.0,18300.0,-475.0,17825.0],[570000.0,31350.0,-14700.0,16650.0],[241709.0,15711.0,-3400.0,12311.0],[134400.0,8064.0,-3756.0,4308.0],[394430.0,27610.0,-7975.0,19635.0],[159089.0,11136.0,1848.0,12984.0],[701745.0,42105.0,-9100.0,33005.0]],"note":"Из ноябрьской ведомости"},{"owner":"Кивва","office":"Сев  3","sourceRow":7,"manual":false,"m":[[803200.0,48192.0,-27668.0,20524.0],[1580000.0,79000.0,-45400.0,33600.0],[1085253.0,59689.0,-25706.0,33983.0],[653000.0,42445.0,-29170.0,13275.0],[851000.0,51060.0,-11890.0,39170.0],[414000.0,28980.0,-11160.0,17820.0],[1238000.0,68090.0,-28420.0,39670.0],[770000.0,46200.0,-22900.0,23300.0],[655762.0,42625.0,-12470.0,30155.0],[170000.0,11900.0,-8500.0,3400.0],[651648.0,42357.0,-12300.0,30057.0]],"note":"Из ноябрьской ведомости"},{"owner":"Чуносов","office":"Зап  5","sourceRow":8,"manual":false,"m":[[204000.0,14280.000000000002,-8160.0,6120.000000000002],[575535.0,37409.775,-3220.0,34189.775],[738440.0,47999.0,-7470.0,40529.0],[2537253.0,114176.385,-10442.5,103733.885],[478974.0,33528.0,-8220.0,25308.0],[2171074.0,97698.0,-14240.0,83458.0],[899315.0,53959.0,-5860.0,48099.0],[462653.0,32386.0,-3600.0,28786.0],[280847.0,19659.0,0.0,19659.0],[480975.0,33668.0,-6990.0,26678.0],[2137740.0,96198.0,-3350.0,92848.0]],"note":"Из ноябрьской ведомости"},{"owner":"Теркин","office":"Западный Олимп, Волгодонск","sourceRow":9,"manual":true,"m":[[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0]],"note":"Ручная замена: временно 0"},{"owner":"Андреева","office":"Домиан Стачки","sourceRow":10,"manual":false,"m":[[668000.0,43420.0,-8620.0,34800.0],[480407.0,33628.490000000005,-4100.0,29528.490000000005],[1199523.0,65974.0,-4100.0,61874.0],[1403000.0,77165.0,-6370.0,70795.0],[545000.0,35425.0,-4750.0,30675.0],[804500.0,48270.0,-7255.0,41015.0],[609000.0,39585.0,-9210.0,30375.0],[132000.0,9240.0,2640.0,11880.0],[0.0,0.0,0.0,0.0],[340000.0,23800.0,-1700.0,22100.0],[422000.0,29540.0,-5980.0,23560.0]],"note":"Из ноябрьской ведомости"},{"owner":"Яцык","office":"Восточный","sourceRow":11,"manual":false,"m":[[163000.0,11410.000000000002,-3470.0,7940.000000000002],[283929.0,19875.030000000002,0.0,19875.030000000002],[0.0,0.0,0.0,0.0],[594000.0,38610.0,-9360.0,29250.0],[0.0,0.0,0.0,0.0],[879000.0,52740.0,-6510.0,46230.0],[829500.0,49770.0,-12105.0,37665.0],[454000.0,31780.0,-10760.0,21020.0],[885000.0,53100.0,-26850.0,26250.0],[314550.0,22019.0,-7054.0,14965.0],[0.0,0.0,0.0,0.0]],"note":"Из ноябрьской ведомости"},{"owner":"Баранова","office":"Шолохова","sourceRow":12,"manual":false,"m":[[880833.0,52850.0,-4200.0,48650.0],[254423.17,17809.621900000002,0.0,17809.621900000002],[0.0,0.0,0.0,0.0],[665600.0,43264.0,-6020.0,37244.0],[537677.0,34949.005000000005,1100.0,36049.005000000005],[384350.0,26904.0,-3900.0,23004.0],[728988.0,47384.0,0.0,47384.0],[250000.0,17500.0,0.0,17500.0],[103000.0,7210.0,-4070.0,3140.0],[112000.0,7840.0,-3980.0,3860.0],[1182230.0,65023.0,-5750.0,59273.0]],"note":"Из ноябрьской ведомости"},{"owner":"Гуков","office":"Нариманова, Аксай Центральный","sourceRow":13,"manual":false,"m":[[1195407.0,35862.21,1747.42,37609.63],[1506473.0,45194.0,-6000.0,39194.0],[836109.0,25083.0,-17138.0,7945.0],[1396332.0,41889.96,-10115.0,31774.96],[740000.0,22200.0,-13000.0,9200.0],[2422936.0,72688.0,-12502.0,60186.0],[1089400.0,32682.0,-18366.0,14316.0],[569500.0,17085.0,-9605.0,7480.0],[1360000.0,40800.0,-14000.0,26800.0],[2408869.0,72266.0,-18510.0,53756.0],[462000.0,13860.0,-5580.0,8280.0]],"note":"Только Аксай Центральный; Нариманова отдельно не отражена"},{"owner":"Червоный","office":"Соловушки","sourceRow":14,"manual":false,"m":[[1610413.0,48312.39,-20885.0,27427.39],[1547338.0,46420.14,-32720.0,13700.14],[2089473.0,62684.0,-31395.0,31289.0],[851500.0,25545.0,-16985.0,8560.0],[1969838.0,59095.0,-21101.0,37994.0],[1949486.0,58485.0,-24950.0,33535.0],[2167984.0,65040.0,-18620.0,46420.0],[2897175.0,86915.0,-47960.0,38955.0],[2622905.0,78687.0,-39282.0,39405.0],[1392375.0,41771.0,-18839.0,22932.0],[376000.0,11280.0,-13220.0,-1940.0]],"note":"Из ноябрьской ведомости"},{"owner":"Шиянова","office":"Западный 11","sourceRow":15,"manual":false,"m":[[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[257000.0,17990.0,-2530.0,15460.0],[100000.0,7000.0,2000.0,9000.0],[230000.0,16100.0,-7900.0,8200.0],[0.0,0.0,0.0,0.0],[135000.0,9450.0,-3750.0,5700.0],[0.0,0.0,0.0,0.0],[80000.0,5600.0,-4300.0,1300.0],[427000.0,29890.0,0.0,29890.0],[80000.0,5600.0,-4300.0,1300.0]],"note":"Из ноябрьской ведомости"},{"owner":"Межов","office":"Янтарный, Аксай, Ленинаван, Легеартис","sourceRow":16,"manual":false,"m":[[354000.0,24780.0,-6360.0,18420.0],[2445000.0,110025.0,-6150.0,103875.0],[940200.0,56412.0,-17958.0,38454.0],[1056875.0,58128.125,-10931.25,47196.875],[1933508.0,96675.0,-10380.0,86295.0],[1480136.0,81407.0,-2585.0,78822.0],[350500.0,24535.0,-11795.0,12740.0],[689600.0,44824.0,-8635.0,36189.0],[3535979.0,123759.0,18400.0,142159.0],[1098500.0,60418.0,-19615.0,40803.0],[821119.0,49267.0,-11030.0,38237.0]],"note":"Из ноябрьской ведомости"},{"owner":"Чуприна","office":"Горизонт","sourceRow":17,"manual":false,"m":[[813022.0,24391.0,-4888.0,19503.0],[1153820.0,34614.6,-6799.0,27815.6],[802500.0,24075.0,-7275.0,16800.0],[1254407.0,37632.21,-6700.0,30932.21],[1189000.0,35670.0,-16610.0,19060.0],[5208431.0,156253.0,-7694.0,148559.0],[3156825.0,94705.0,-7860.0,86845.0],[808750.0,24263.0,-7212.0,17051.0],[667000.0,20010.0,-4530.0,15480.0],[956526.0,28696.0,-13830.0,14866.0],[1267833.0,38035.0,-16920.0,21115.0]],"note":"Из ноябрьской ведомости"},{"owner":"Смехнова","office":"Пушкинский","sourceRow":18,"manual":false,"m":[[237500.0,16625.0,-7825.0,8800.0],[593540.0,38580.1,0.0,38580.1],[426160.0,29831.0,0.0,29831.0],[1258855.0,69237.025,-10840.0,58397.024999999994],[710754.0,46199.0,-6600.0,39599.0],[1006023.0,55331.0,0.0,55331.0],[538400.0,34996.0,-12300.0,22696.0],[1115822.0,61370.0,-11791.0,49579.0],[454740.0,31832.0,2080.0,33912.0],[100000.0,7000.0,2000.0,9000.0],[103000.0,7210.0,2060.0,9270.0]],"note":"Из ноябрьской ведомости"},{"owner":"Грибенюк С.","office":"Гвардейский","sourceRow":19,"manual":false,"m":[[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[1455147.0,80033.0,-10220.0,69813.0],[977000.0,58620.0,-10630.0,47990.0],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[116000.0,8120.0,-3940.0,4180.0],[370000.0,25900.0,-1400.0,24500.0],[321500.0,22505.0,-1885.0,20620.0],[887308.0,53238.0,-14797.0,38441.0],[155000.0,10850.0,-8650.0,2200.0]],"note":"Из ноябрьской ведомости"},{"owner":"Лебедев","office":"Новочеркасск-1","sourceRow":20,"manual":false,"m":[[3292115.0,98763.45,2900.0,101663.45],[5996146.04,179884.3812,2310.0,182194.3812],[8512288.0,255367.0,526.0,255893.0],[6972186.0,209165.58,0.0,209165.58],[9064360.0,271930.8,0.0,271930.8],[10571617.0,317149.0,2300.0,319449.0],[6332161.0,189965.0,4800.0,194765.0],[6236318.0,187090.0,0.0,187090.0],[10859506.0,352785.0,-3244.0,349541.0],[8618026.0,258541.0,2500.0,261041.0],[7638898.0,229167.0,12200.0,241367.0]],"note":"Из ноябрьской ведомости"},{"owner":"Сафронов + Лебедев","office":"Новочеркасск Октябрьский","sourceRow":21,"manual":false,"m":[[988626.0,29658.78,0.0,29658.78],[1763000.0,52890.0,1600.0,54490.0],[1546867.0,46406.0,0.0,46406.0],[1847000.0,55410.0,0.0,55410.0],[2728534.0,81856.0,0.0,81856.0],[1309000.0,39270.0,1000.0,40270.0],[2083600.0,62508.0,3300.0,65808.0],[2480512.0,74415.0,0.0,74415.0],[1302000.0,39060.0,0.0,39060.0],[1775165.0,53255.0,-3610.0,49645.0],[3046000.0,91380.0,0.0,91380.0]],"note":"Из ноябрьской ведомости"},{"owner":"Зеленьков","office":"Новочеркасск-2","sourceRow":22,"manual":false,"m":[[1751325.0,52539.75,-4231.75,48308.0],[3065000.0,91950.0,0.0,91950.0],[4567400.0,137022.0,0.0,137022.0],[2794331.0,83829.93,0.0,83829.93],[2722234.0,81667.0,1740.0,83407.0],[2636480.0,105459.0,0.0,105459.0],[3200100.0,96003.0,0.0,96003.0],[5724360.0,171731.0,-3800.0,167931.0],[7741042.0,232231.0,5500.0,237731.0],[6633369.0,199001.0,2860.0,201861.0],[6204912.0,186147.0,4570.0,190717.0]],"note":"Из ноябрьской ведомости"},{"owner":"Зеленьков","office":"Домиан Сельмаш","sourceRow":23,"manual":false,"m":[[3314314.0,99429.42,-20980.98,78448.44],[7048749.0,211462.47,-38912.5,172549.97],[8374534.0,251236.0,-34692.0,216544.0],[7699810.4,230994.312,-54876.5,176117.812],[4637528.0,139126.0,-53451.0,85675.0],[3740867.0,112226.0,-37556.0,74670.0],[4255800.0,127674.0,-46638.0,81036.0],[8609350.0,258281.0,-1608.0,256673.0],[4978103.0,149343.0,-37253.0,112090.0],[4454999.0,133650.0,-49210.0,84440.0],[6773903.0,203217.0,-2670.0,200547.0]],"note":"Из ноябрьской ведомости"},{"owner":"Залещенко","office":"ВектоР Домиан","sourceRow":24,"manual":false,"m":[[461000.0,32270.000000000004,-10690.0,21580.000000000004],[290000.0,20300.000000000004,-7300.0,13000.000000000004],[1138275.0,62605.0,-24317.0,38288.0],[400000.0,28000.0,-11300.0,16700.0],[432000.0,30240.0,-16080.0,14160.0],[1198652.0,65924.0,-23713.0,42211.0],[661000.0,42965.0,-8690.0,34275.0],[828000.0,49680.0,-12120.0,37560.0],[2160392.0,97218.0,-15000.0,82218.0],[1185600.0,65208.0,-13940.0,51268.0],[465000.0,32550.0,-5550.0,27000.0]],"note":"Из ноябрьской ведомости"},{"owner":"Брагин","office":"Батайск-2","sourceRow":25,"manual":false,"m":[[727685.0,47299.525,-5415.0,41884.525],[567348.0,36877.62,-12400.0,24477.620000000003],[731659.0,47558.0,-3100.0,44458.0],[1031416.0,56728.0,-22700.0,34028.0],[651537.0,42350.0,-11824.0,30526.0],[1158952.0,63742.0,-18330.0,45412.0],[1244500.0,68448.0,-30055.0,38393.0],[474838.0,33239.0,-2560.0,30679.0],[1205040.0,66277.0,-12535.0,53742.0],[770000.0,46200.0,-28000.0,18200.0],[763000.0,45780.0,-7670.0,38110.0]],"note":"Из ноябрьской ведомости"},{"owner":"Немченко","office":"Азов Первый, Золотой Квадрат","sourceRow":26,"manual":false,"m":[[995841.0,59750.0,0.0,59750.0],[0.0,0.0,0.0,0.0],[507091.0,32961.0,0.0,32961.0],[963363.88,57801.8328,-2090.0,55711.8328],[262016.0,18341.0,-3950.0,14391.0],[380000.0,26600.0,-6400.0,20200.0],[256500.0,17955.0,-2535.0,15420.0],[2408339.0,108375.0,-2112.0,106263.0],[1450150.0,79758.0,3505.0,83263.0],[567069.0,36859.0,-8305.0,28554.0],[517565.0,33642.0,-4100.0,29542.0]],"note":"Из ноябрьской ведомости"},{"owner":"Галкин","office":"Домиан Коммерция","sourceRow":27,"manual":false,"m":[[150000.0,10500.0,-3600.0,6900.0],[268000.0,18760.0,-7520.0,11240.0],[460000.0,32200.0,-500.0,31700.0],[425000.0,29750.0,-1550.0,28200.0],[130000.0,9100.0,-8900.0,200.0],[0.0,0.0,0.0,0.0],[100000.0,7000.0,-4100.0,2900.0],[0.0,0.0,0.0,0.0],[728000.0,47320.0,-2920.0,44400.0],[500000.0,32500.0,10000.0,42500.0],[100000.0,7000.0,-4100.0,2900.0]],"note":"Из ноябрьской ведомости"},{"owner":"Князев","office":"Суворовский-2","sourceRow":28,"manual":false,"m":[[489130.0,34239.0,-7460.0,26779.0],[378500.0,26495.000000000004,-11515.0,14980.000000000004],[623286.0,40514.0,4200.0,44714.0],[600167.0,39010.855,-6060.0,32950.855],[232000.0,16240.0,4640.0,20880.0],[392000.0,27440.0,-1180.0,26260.0],[323000.0,22610.0,-1870.0,20740.0],[371000.0,25970.0,-6490.0,19480.0],[430000.0,57255.0,-4890.0,52365.0],[186000.0,13020.0,-3240.0,9780.0],[0.0,0.0,0.0,0.0]],"note":"Уволен; отсутствует в ноябрьской ведомости"},{"owner":"Брыкалина","office":"Домиан Семейный (Батайск)","sourceRow":29,"manual":false,"m":[[2318871.7,104349.2265,-21777.0,82572.2265],[3005749.2,105201.22200000002,-18900.0,86301.22200000002],[1351773.0,74348.0,-22182.0,52166.0],[1442426.0,79333.43000000001,-18510.0,60823.43000000001],[1535040.0,76752.0,-19290.0,57462.0],[2951860.0,118074.0,-14510.0,103564.0],[3529317.0,123526.0,-27835.0,95691.0],[3747794.0,131172.79,-26795.0,104377.79000000001],[3740387.0,130914.0,-18895.0,112019.0],[2756105.0,110244.0,-14542.0,95702.0],[2846475.0,113859.0,-35755.0,78104.0]],"note":"Из ноябрьской ведомости"},{"owner":"Шаповалов С.","office":"Домиан Таганрог","sourceRow":30,"manual":false,"m":[[86000.0,6020.000000000001,1720.0,7740.000000000001],[238666.0,16706.620000000003,0.0,16706.620000000003],[346000.0,24220.0,0.0,24220.0],[195000.0,13650.000000000002,0.0,13650.000000000002],[50000.0,3500.0000000000005,1000.0,4500.0],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0]],"note":"Из ноябрьской ведомости"},{"owner":"Баев Д.","office":"Домиан Добровольского","sourceRow":31,"manual":false,"m":[[30000.0,2100.0,-4800.0,-2700.0],[877556.75,52653.405,-3555.0,49098.405],[0.0,0.0,0.0,0.0],[80000.0,5600.000000000001,-4300.0,1300.000000000001],[110000.0,7700.000000000001,2200.0,9900.0],[159000.0,11130.000000000002,-3510.0,7620.000000000002],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0]],"note":"Уволен; отсутствует в ноябрьской ведомости"},{"owner":"Марков А.","office":"Домиан Нагибина","sourceRow":32,"manual":false,"m":[[0.0,0.0,0.0,0.0],[400000.0,28000.000000000004,-6200.0,21800.000000000004],[586663.0,38133.0,-1290.0,36843.0],[114000.0,7980.000000000001,-3960.0,4020.000000000001],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[41100.0,2877.0,822.0,3699.0],[228000.0,15960.0,-2820.0,13140.0],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[259266.0,18147.0,0.0,18147.0]],"note":"Из ноябрьской ведомости"},{"owner":"Данилова","office":"офис Даниловых","sourceRow":33,"manual":false,"m":[[130000.0,9100.0,-3800.0,5300.0],[205000.0,14350.000000000002,-8150.0,6200.000000000002],[50000.0,3500.0,-4600.0,-1100.0],[111250.0,7787.500000000001,2225.0,10012.5],[245000.0,17150.0,-2650.0,14500.0],[436000.0,30520.0,-740.0,29780.0],[150000.0,10500.0,-3600.0,6900.0],[341371.0,23896.0,-3180.0,20716.0],[125000.0,8750.0,-3850.0,4900.0],[0.0,0.0,0.0,0.0],[506334.4,32912.0,0.0,32912.0]],"note":"Из ноябрьской ведомости"},{"owner":"Котовская О.","office":"Домиан Эксперт","sourceRow":34,"manual":false,"m":[[1940460.55,97023.02750000001,-2270.0,94753.02750000001],[1428600.0,78573.0,-11214.0,67359.0],[3748800.0,131208.0,-8412.0,122796.0],[2084500.0,93802.5,-21815.0,71987.5],[1440000.0,79200.0,8400.0,87600.0],[969250.0,58155.0,-10707.0,47448.0],[3983086.0,139408.0,-2230.0,137178.0],[1484746.0,81661.0,-1367.0,80294.0],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0]],"note":"Уволен; отсутствует в ноябрьской ведомости"},{"owner":"Рубежанская К.","office":"Домиан Лермонт","sourceRow":35,"manual":false,"m":[[625000.0,40625.0,-3950.0,36675.0],[985219.0,59113.14,-7495.0,51618.14],[0.0,0.0,0.0,0.0],[727000.0,47255.0,-8030.0,39225.0],[480000.0,33600.0,-300.0,33300.0],[633789.0,41196.0,0.0,41196.0],[0.0,0.0,0.0,0.0],[225000.0,15750.0,-2850.0,12900.0],[735000.0,47775.0,-7950.0,39825.0],[465000.0,32550.0,9300.0,41850.0],[891500.0,53490.0,-6385.0,47105.0]],"note":"Из ноябрьской ведомости"},{"owner":"Теплинский С.","office":"Домиан Свердовск","sourceRow":36,"manual":false,"m":[[365000.0,25550.0,0.0,25550.0],[560000.0,36400.0,0.0,36400.0],[540000.0,35100.0,0.0,35100.0],[550000.0,35750.0,0.0,35750.0],[525000.0,34125.0,0.0,34125.0],[680000.0,44200.0,0.0,44200.0],[580000.0,37700.0,0.0,37700.0],[800000.0,48000.0,0.0,48000.0],[1015000.0,55825.0,0.0,55825.0],[1360000.0,74800.0,0.0,74800.0],[1025000.0,56375.0,0.0,56375.0]],"note":"Из ноябрьской ведомости"},{"owner":"Козлова","office":"ЛеМар Вересаево","sourceRow":37,"manual":false,"m":[[743200.0,44592.0,-10527.0,34065.0],[416400.0,29148.000000000004,-11136.0,18012.000000000004],[1645394.0,82270.0,-2020.0,80250.0],[2103444.4400000004,94654.99980000002,-30002.0,64652.99980000002],[770360.0,46222.0,-11530.0,34692.0],[394000.0,27580.0,1000.0,28580.0],[494000.0,32110.0,-15460.0,16650.0],[854000.0,51240.0,-27160.0,24080.0],[984000.0,59040.0,-20760.0,38280.0],[821978.0,49319.0,-9320.0,39999.0],[969074.0,58144.0,-10178.0,47966.0]],"note":"Из ноябрьской ведомости"},{"owner":"Некрасова","office":"Верхняя Александровка","sourceRow":38,"manual":false,"m":[[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0]],"note":"Из ноябрьской ведомости"},{"owner":"Титовский","office":"Белая Калитва, Шахты Результат+, Домиан Миллерово, Домиан Коменск Шахтинский","sourceRow":39,"manual":false,"m":[[2678448.0,107137.0,0.0,107137.0],[639000.0,41535.0,0.0,41535.0],[2090516.0,94073.0,0.0,94073.0],[1464000.0,80520.0,0.0,80520.0],[3397400.0,118909.0,600.0,119509.0],[3759392.0,131579.0,0.0,131579.0],[2870600.0,114824.0,2292.0,117116.0],[3273000.0,114555.0,0.0,114555.0],[2769620.0,110785.0,0.0,110785.0],[4798825.0,143965.0,0.0,143965.0],[2629150.0,105166.0,1680.0,106846.0]],"note":"Сопоставлено по владельцу; в ноябрьском источнике вариант написания «Каменск»"},{"owner":"Чумакова","office":"Кристалл","sourceRow":40,"manual":false,"m":[[1052720.0,57899.6,-13783.0,44116.6],[1368793.0,75283.615,-9890.0,65393.615000000005],[377000.0,26390.0,-6430.0,19960.0],[1072200.0,58971.0,-30078.0,28893.0],[1226600.0,67463.0,-13870.0,53593.0],[739000.0,48035.0,-18110.0,29925.0],[1062000.0,58410.0,840.0,59250.0],[1275130.0,70132.0,-12748.0,57384.0],[1532050.0,76603.0,-32208.0,44395.0],[1199077.0,65949.0,-21420.0,44529.0],[510650.0,33192.0,-5597.0,27595.0]],"note":"Из ноябрьской ведомости"},{"owner":"Кравцов","office":"Рантье","sourceRow":41,"manual":false,"m":[[118000.0,8260.0,-3920.0,4340.0],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[142320.0,9962.0,2846.0,12808.0],[200000.0,14000.0,4000.0,18000.0],[1468724.0,80780.0,-7660.0,73120.0],[0.0,0.0,0.0,0.0],[555000.0,36075.0,11100.0,47175.0],[0.0,0.0,0.0,0.0],[400000.0,28000.0,-7100.0,20900.0],[0.0,0.0,0.0,0.0]],"note":"Из ноябрьской ведомости"},{"owner":"Молчанов","office":"Риелт","sourceRow":42,"manual":false,"m":[[319500.0,22365.0,0.0,22365.0],[492000.0,34440.0,-5280.0,29160.0],[0.0,0.0,0.0,0.0],[526472.0,34220.68,-2300.0,31920.68],[754907.0,45294.0,-3970.0,41324.0],[212000.0,14840.0,-2980.0,11860.0],[321000.0,22470.0,0.0,22470.0],[904312.0,54259.0,-4260.0,49999.0],[1041000.0,57255.0,-4890.0,52365.0],[595000.0,38675.0,1700.0,40375.0],[712519.0,46314.0,-3580.0,42734.0]],"note":"Из ноябрьской ведомости"},{"owner":"Заичкин","office":"Малиновского","sourceRow":43,"manual":false,"m":[[3006960.29,105243.61015000001,-3930.0,101313.61015000001],[3006960.29,105873.96505000001,-3860.0,102013.96505000001],[1679749.0,83987.0,11360.0,95347.0],[1679749.0,83987.0,-11360.0,72627.0],[2312685.0,104071.0,-15860.0,88211.0],[2211008.0,99495.0,-13016.0,86479.0],[3326034.0,116411.0,-8844.0,107567.0],[2594964.0,103798.0,-2050.0,101748.0],[4839163.0,145175.0,-18800.0,126375.0],[1927662.0,96383.0,-6335.0,90048.0],[1633717.0,81686.0,-7935.0,73751.0]],"note":"Из ноябрьской ведомости"},{"owner":"Воронина","office":"Шахты на Маяковского","sourceRow":44,"manual":false,"m":[[1412600.0,77693.0,0.0,77693.0],[2237000.0,100665.0,0.0,100665.0],[3013200.0,105462.0,0.0,105462.0],[3152000.0,110320.00000000001,0.0,110320.00000000001],[2317000.0,104265.0,0.0,104265.0],[4779562.0,146386.86,0.0,146386.86],[7261740.0,217852.0,0.0,217852.0],[3390065.0,118652.0,0.0,118652.0],[5562500.0,166875.0,0.0,166875.0],[4123000.0,123690.0,0.0,123690.0],[4460850.0,133826.0,0.0,133826.0]],"note":"Из ноябрьской ведомости"},{"owner":"Лобань","office":"Западный Алмаз","sourceRow":45,"manual":false,"m":[[317400.0,22218.000000000004,-3500.0,18718.000000000004],[807481.0,48448.86,-14690.0,33758.86],[393000.0,27510.0,-10770.0,16740.0],[1448055.0,79643.025,-23300.0,56343.024999999994],[1359203.0,74756.0,-12870.0,61886.0],[605561.0,39361.0,-11295.0,28066.0],[1218142.0,66998.0,-18590.0,48408.0],[559000.0,36335.0,-4610.0,31725.0],[904589.0,54275.0,-19720.0,34555.0],[630965.0,41013.0,-6800.0,34213.0],[1599477.0,79974.0,-6940.0,73034.0]],"note":"Из ноябрьской ведомости"},{"owner":"Ефремова","office":"Батайск Южный","sourceRow":46,"manual":false,"m":[[1137739.0,62575.645,-22420.0,40155.645],[2720059.0,108802.36,-15870.0,92932.36],[494100.0,34587.0,-5259.0,29328.0],[569838.61,37039.50965,-3300.0,33739.50965],[743563.0,48332.0,-2940.0,45392.0],[2081986.0,93689.0,-17752.0,75937.0],[1236900.0,68030.0,-12426.0,55604.0],[420000.0,29400.0,-3200.0,26200.0],[2710419.0,108417.0,-5777.0,102640.0],[2621849.0,104874.0,-11010.0,93864.0],[1567761.0,78388.0,1190.0,79578.0]],"note":"Из ноябрьской ведомости"},{"owner":"Алиева","office":"КVARTAЛ","sourceRow":47,"manual":false,"m":[[2932923.8099999996,117316.95239999998,-1840.0,115476.95239999998],[1268391.0,69761.505,-7000.0,62761.505000000005],[4104140.0,123124.0,-10665.0,112459.0],[1893165.0,94658.25,-23925.0,70733.25],[3019000.0,105665.00000000001,-32230.0,73435.00000000001],[1709220.0,85461.0,-11430.0,74031.0],[2042982.0,91934.0,-22860.0,69074.0],[2076976.0,93464.0,-19480.0,73984.0],[1801393.0,90070.0,-31260.0,58810.0],[1510437.0,75522.0,-6040.0,69482.0],[1607411.0,80371.0,-14990.0,65381.0]],"note":"Из ноябрьской ведомости"},{"owner":"Скрыпникова","office":"Меркурий","sourceRow":48,"manual":false,"m":[[85000.0,5950.0,-4250.0,1700.0],[0.0,0.0,0.0,0.0],[1886213.0,94311.0,-13605.0,80706.0],[340000.0,23800.000000000004,-6800.0,17000.000000000004],[0.0,0.0,0.0,0.0],[155000.0,10850.0,-8650.0,2200.0],[316000.0,22120.0,-1940.0,20180.0],[461500.0,32305.0,-15785.0,16520.0],[887000.0,53220.0,-13630.0,39590.0],[827185.0,49631.0,-5200.0,44431.0],[641200.0,41678.0,-6285.0,35393.0]],"note":"Из ноябрьской ведомости"},{"owner":"Юдин","office":"Полёт","sourceRow":49,"manual":false,"m":[[1067091.19,58690.01545,-17380.0,41310.01545],[1599836.05,79991.8025,-10300.0,69691.8025],[1616020.0,80801.0,-17598.0,63203.0],[1802600.0,90130.0,-15153.5,74976.5],[840000.0,50400.0,-12000.0,38400.0],[849250.0,50955.0,-17007.0,33948.0],[2014161.0,90637.0,-17110.0,73527.0],[1736000.0,86830.0,-2059.0,84771.0],[1773871.0,88694.0,6690.0,95384.0],[1833891.0,91695.0,-31857.0,59838.0],[1268500.0,69768.0,-7715.0,62053.0]],"note":"Из ноябрьской ведомости"},{"owner":"Обдул","office":"Домиан Капитал","sourceRow":50,"manual":false,"m":[[0.0,0.0,0.0,0.0],[22500.0,1575.0000000000002,0.0,1575.0000000000002],[25000.0,1750.0,0.0,1750.0],[766762.0,46006.0,280.0,46286.0],[897443.0,53847.0,-6260.0,47587.0],[434500.0,30415.0,-1500.0,28915.0],[100000.0,7000.0,-4100.0,2900.0],[102500.0,7175.0,0.0,7175.0],[600150.0,39010.0,-1096.0,37914.0],[409124.0,28639.0,0.0,28639.0],[258650.0,18106.0,-3100.0,15006.0]],"note":"Из ноябрьской ведомости"},{"owner":"Бородина","office":"Домиан Севастополь","sourceRow":51,"manual":false,"m":[[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[102600.0,7182.0,0.0,7182.0],[0.0,0.0,0.0,0.0],[80000.0,5600.0,0.0,5600.0],[0.0,0.0,0.0,0.0],[25000.0,1750.0,0.0,1750.0],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[100000.0,7000.0,0.0,7000.0]],"note":"Из ноябрьской ведомости"},{"owner":"Данилов","office":"Домиан Феникс","sourceRow":52,"manual":false,"m":[[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[80000.0,5600.0,-4300.0,1300.0],[230000.0,16100.0,-2800.0,13300.0],[150000.0,10500.0,-3600.0,6900.0],[115000.0,8050.0,2300.0,10350.0],[0.0,0.0,0.0,0.0],[65000.0,4550.0,-4450.0,100.0],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0]],"note":"Из ноябрьской ведомости"},{"owner":"Глоба","office":"Домиан Кореновск","sourceRow":53,"manual":false,"m":[[200000.0,14000.0,0.0,14000.0],[227400.0,15918.000000000002,0.0,15918.000000000002],[0.0,0.0,0.0,0.0],[450000.0,31500.000000000004,0.0,31500.000000000004],[200000.0,14000.000000000002,0.0,14000.000000000002],[450000.0,31500.000000000004,0.0,31500.000000000004],[200000.0,14000.000000000002,0.0,14000.000000000002],[400000.0,28000.0,0.0,28000.0],[700000.0,45500.0,0.0,45500.0],[400000.0,28000.0,0.0,28000.0],[350000.0,24500.0,0.0,24500.0]],"note":"Из ноябрьской ведомости"},{"owner":"Лизунова","office":"Домиан Аллея","sourceRow":54,"manual":false,"m":[[527257.87,34271.76155,2330.0,36601.76155],[429731.2,30081.184000000005,-4340.0,25741.184000000005],[638838.0,41524.0,-3320.0,38204.0],[363930.455,25475.131850000005,-3100.0,22375.131850000005],[538410.0,34997.0,-3260.0,31737.0],[321220.0,22485.0,2680.0,25165.0],[1300088.0,71505.0,-1460.0,70045.0],[826807.0,49608.0,60.0,49668.0],[1648420.0,82421.0,0.0,82421.0],[39000.0,2730.0,780.0,3510.0],[649685.0,42230.0,2920.0,45150.0]],"note":"Из ноябрьской ведомости"},{"owner":"Геворкян","office":"Домиан Лайф","sourceRow":55,"manual":false,"m":[[748750.0,48668.75,-4400.0,44268.75],[1826684.95,91334.2475,0.0,91334.2475],[265049.0,18553.0,0.0,18553.0],[807403.76,48444.2256,-4300.0,44144.2256],[882870.0,52972.0,-5450.0,47522.0],[310000.0,21700.0,-8300.0,13400.0],[2087033.0,93916.0,-7400.0,86516.0],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[442000.0,30940.0,-5780.0,25160.0],[1324094.0,72825.0,-3700.0,69125.0]],"note":"Из ноябрьской ведомости"},{"owner":"Дионисов","office":"Домиан Комфорт","sourceRow":56,"manual":false,"m":[[701061.37,45569.0,-1545.0,44024.0],[595830.3,38728.96950000001,0.0,38728.96950000001],[828922.0,49735.0,2120.0,51855.0],[515029.0,33476.885,0.0,33476.885],[1349801.0,74239.0,9317.0,83556.0],[100000.0,7000.0,2000.0,9000.0],[0.0,0.0,0.0,0.0],[1294463.0,71195.0,-4375.0,66820.0],[900772.0,54046.0,0.0,54046.0],[2296808.0,103356.0,-5120.0,98236.0],[1368971.0,75293.0,-2950.0,72343.0]],"note":"Из ноябрьской ведомости"},{"owner":"Кравченко","office":"Домиан Статус","sourceRow":57,"manual":false,"m":[[0.0,0.0,0.0,0.0],[795382.8,47722.968,-1800.0,45922.968],[1077265.0,59250.0,-6200.0,53050.0],[426000.0,29820.0,-11040.0,18780.0],[512000.0,33280.0,-15280.0,18000.0],[1526000.0,76300.0,-5720.0,70580.0],[926160.0,55570.0,-11700.0,43870.0],[1988319.0,99416.0,-14415.0,85001.0],[1319872.0,72593.0,-7288.0,65305.0],[1046000.0,57530.0,-25240.0,32290.0],[892450.0,53547.0,-4020.0,49527.0]],"note":"Из ноябрьской ведомости"},{"owner":"Хлюстина","office":"Домиан Сокол","sourceRow":58,"manual":false,"m":[[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0],[388152.0,27170.640000000003,-4260.0,22910.640000000003],[70000.0,4900.0,1400.0,6300.0],[862000.0,51720.0,-16880.0,34840.0],[727400.0,47281.0,-18226.0,29055.0],[325000.0,22750.0,-12050.0,10700.0],[175000.0,12250.0,-3350.0,8900.0],[647500.0,42088.0,-13925.0,28163.0],[453500.0,31745.0,-565.0,31180.0]],"note":"Сопоставлено по владельцу; в ноябрьском источнике сокращённое название «Сокол»"}]};
+const fmt = new Intl.NumberFormat("ru-RU",{maximumFractionDigits:2});
+const fmt0 = new Intl.NumberFormat("ru-RU",{maximumFractionDigits:0});
+const months = DATA.months;
+const offices = DATA.offices.map((o,i)=>{
+  const totals={turnover:0,gross:0,legal:0,net:0};
+  o.m.forEach(v=>{totals.turnover+=v[0];totals.gross+=v[1];totals.legal+=v[2];totals.net+=v[3];});
+  return {...o,index:i,totals,nov:o.m[10]};
+});
+const monthly = months.map((m,i)=>{
+  const t={turnover:0,gross:0,legal:0,net:0};
+  offices.forEach(o=>{t.turnover+=o.m[i][0];t.gross+=o.m[i][1];t.legal+=o.m[i][2];t.net+=o.m[i][3];});
+  return {month:m,...t};
+});
+const ytd={turnover:0,gross:0,legal:0,net:0};
+monthly.forEach(m=>Object.keys(ytd).forEach(k=>ytd[k]+=m[k]));
+const moneyFull=v=>fmt.format(v)+" ₽";
+const moneyM=v=>fmt.format(v/1e6)+" млн ₽";
+const pct=v=>(v>0?"+":"")+fmt.format(v)+"%";
+const compact=v=>Math.abs(v)>=1e6?fmt.format(v/1e6)+" млн":Math.abs(v)>=1e3?fmt.format(v/1e3)+" тыс.":fmt.format(v);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sum=(arr,key)=>arr.reduce((a,x)=>a+x[key],0);
+const sortedTurn=()=>[...offices].sort((a,b)=>b.totals.turnover-a.totals.turnover);
+const top5=sortedTurn().slice(0,5);
+const top8=sortedTurn().slice(0,8);
+const selected=new Set(top8.map(o=>o.index));
+let activeMetric="turnover";
+let sortKey="turnover",sortDir=-1;
+
+function setText(id,value){document.getElementById(id).textContent=value;}
+function signedMoney(v){return (v<0?"−":"+")+moneyFull(Math.abs(v));}
+function metricRate(v){return fmt.format(v/ytd.turnover*100)+"% от оборота";}
+function renderKpis(){
+  setText("kpiTurnover",moneyM(ytd.turnover));
+  setText("kpiTurnoverNote",`Среднемесячный оборот: ${moneyM(ytd.turnover/11)}`);
+  setText("kpiGross",moneyM(ytd.gross));
+  setText("kpiGrossNote",metricRate(ytd.gross)+" · начислено до юр. отдела");
+  setText("kpiNet",moneyM(ytd.net));
+  setText("kpiNetNote",metricRate(ytd.net)+" · после корректировки юр. отдела");
+  setText("kpiLegal",signedMoney(ytd.legal));
+  setText("kpiLegalNote",fmt.format(Math.abs(ytd.legal/ytd.gross*100))+"% от начисленного роялти");
+  setText("heroNov",moneyM(monthly[10].turnover));
+  setText("heroGrowth",pct((monthly[10].turnover/monthly[0].turnover-1)*100));
+  const peak=monthly.reduce((a,b)=>b.turnover>a.turnover?b:a,monthly[0]);
+  setText("turnoverPeak",`ПИК: ${peak.month.toUpperCase()} · ${moneyM(peak.turnover)}`);
+  setText("royaltySpread",`РАЗНИЦА YTD · ${signedMoney(ytd.legal)}`);
+  setText("peakMonth",`${peak.month} · ${moneyM(peak.turnover)}`);
+  setText("peakText",`Максимальный оборот за период. Чистое роялти в этом месяце: ${moneyM(peak.net)}.`);
+  const novChange=(monthly[10].turnover/monthly[9].turnover-1)*100;
+  const novNetChange=(monthly[10].net/monthly[9].net-1)*100;
+  setText("novVsOct",`${pct(novChange)} оборот`);
+  setText("novVsOctText",`Чистое роялти при этом изменилось на ${pct(novNetChange)}. В ноябре корректировка юр. отдела была менее отрицательной.`);
+  const share=top5.reduce((a,o)=>a+o.totals.turnover,0)/ytd.turnover*100;
+  setText("topShare",fmt.format(share)+"%");
+  setText("topShareText",`Доля пяти крупнейших офисов. Лидер: ${top5[0].office}, ${moneyM(top5[0].totals.turnover)}.`);
+}
+function axisMoney(v,mode){
+  if(mode==="million")return fmt.format(v/1e6);
+  if(mode==="thousand")return fmt.format(v/1e3);
+  return fmt.format(v);
+}
+function makeLineSvg(container,series,options={}){
+  const W=1000,H=330,p={l:76,r:22,t:22,b:48};
+  const vals=series.flatMap(s=>s.values).filter(v=>Number.isFinite(v));
+  let min=options.min!==undefined?options.min:Math.min(0,...vals);
+  let max=options.max!==undefined?options.max:Math.max(1,...vals);
+  if(max===min)max=min+1;
+  const span=max-min;
+  const x=i=>p.l+i*(W-p.l-p.r)/(months.length-1);
+  const y=v=>p.t+(max-v)*(H-p.t-p.b)/span;
+  const unit=Math.max(Math.abs(min),Math.abs(max))>=1e6?"million":Math.max(Math.abs(min),Math.abs(max))>=1e3?"thousand":"plain";
+  let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(options.label||"График")}">`;
+  for(let i=0;i<=4;i++){
+    const v=min+span*i/4,yy=y(v);
+    svg+=`<line x1="${p.l}" y1="${yy}" x2="${W-p.r}" y2="${yy}" stroke="rgba(151,174,205,.13)" stroke-dasharray="3 6"/>`;
+    svg+=`<text x="${p.l-12}" y="${yy+4}" text-anchor="end" fill="#75869d" font-size="10" font-family="monospace">${axisMoney(v,unit)}</text>`;
+  }
+  months.forEach((m,i)=>{
+    const xx=x(i);
+    svg+=`<line x1="${xx}" y1="${p.t}" x2="${xx}" y2="${H-p.b}" stroke="rgba(151,174,205,.045)"/>`;
+    svg+=`<text x="${xx}" y="${H-17}" text-anchor="middle" fill="#8191a6" font-size="10" font-family="monospace">${m}</text>`;
+  });
+  series.forEach((s,si)=>{
+    const points=s.values.map((v,i)=>`${x(i)},${y(v)}`).join(" ");
+    svg+=`<polyline points="${points}" fill="none" stroke="${s.color}" stroke-width="${s.width||2.6}" stroke-linecap="round" stroke-linejoin="round" ${s.dash?'stroke-dasharray="5 5"':''}/>`;
+    s.values.forEach((v,i)=>{
+      const tip=`${s.name} · ${DATA.monthFull[i]}: ${moneyFull(v)}`;
+      svg+=`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="${s.color}" stroke="#0c1420" stroke-width="2"><title>${esc(tip)}</title></circle>`;
+    });
+  });
+  svg+="</svg>";
+  container.innerHTML=svg;
+}
+function renderTurnoverChart(){
+  const data=monthly.map(x=>x.turnover);
+  const W=1000,H=330,p={l:76,r:22,t:22,b:48};
+  const max=Math.max(...data)*1.12,min=0,span=max-min;
+  const x=i=>p.l+i*(W-p.l-p.r)/(months.length-1);
+  const y=v=>p.t+(max-v)*(H-p.t-p.b)/span;
+  const barW=34;
+  const avg=data.map((v,i)=>data.slice(Math.max(0,i-2),i+1).reduce((a,b)=>a+b,0)/data.slice(Math.max(0,i-2),i+1).length);
+  let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Месячный оборот офисов">`;
+  for(let i=0;i<=4;i++){
+    const v=max*i/4,yy=y(v);
+    svg+=`<line x1="${p.l}" y1="${yy}" x2="${W-p.r}" y2="${yy}" stroke="rgba(151,174,205,.13)" stroke-dasharray="3 6"/>`;
+    svg+=`<text x="${p.l-12}" y="${yy+4}" text-anchor="end" fill="#75869d" font-size="10" font-family="monospace">${fmt.format(v/1e6)}</text>`;
+  }
+  data.forEach((v,i)=>{
+    const xx=x(i)-barW/2,yy=y(v),hh=H-p.b-yy;
+    const fill=i===8?"#5ee2b5":"#279f86";
+    svg+=`<rect x="${xx}" y="${yy}" width="${barW}" height="${hh}" rx="5" fill="${fill}" opacity="${i===8?1:.78}"><title>${DATA.monthFull[i]} · оборот: ${moneyFull(v)}</title></rect>`;
+    svg+=`<text x="${x(i)}" y="${H-17}" text-anchor="middle" fill="#8191a6" font-size="10" font-family="monospace">${months[i]}</text>`;
+  });
+  const pts=avg.map((v,i)=>`${x(i)},${y(v)}`).join(" ");
+  svg+=`<polyline points="${pts}" fill="none" stroke="#68baff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+  avg.forEach((v,i)=>svg+=`<circle cx="${x(i)}" cy="${y(v)}" r="3" fill="#68baff"><title>Среднее за 3 месяца к ${DATA.monthFull[i]}: ${moneyFull(v)}</title></circle>`);
+  svg+="</svg>";
+  document.getElementById("turnoverChart").innerHTML=svg;
+}
+function renderRoyaltyChart(){
+  makeLineSvg(document.getElementById("royaltyChart"),[
+    {name:"Роялти до юр. отдела",values:monthly.map(x=>x.gross),color:"#68baff",width:2.8},
+    {name:"Чистое роялти",values:monthly.map(x=>x.net),color:"#42d7a6",width:2.8}
+  ],{label:"Роялти до и после юридического отдела",min:0});
+}
+function renderInsights(){
+  // Data quality is surfaced as notes rather than silently smoothed.
+}
+function renderOfficeLegend(series){
+  document.getElementById("officeLegend").innerHTML=series.map(s=>`<span class="legend-item"><i class="legend-line" style="background:${s.color}"></i>${esc(s.name)}</span>`).join("");
+}
+function metricName(k){return k==="turnover"?"Оборот":k==="gross"?"Роялти до юр. отдела":"Чистое роялти";}
+function renderOfficeChart(){
+  const colors=["#42d7a6","#68baff","#f1bd66","#b69aff","#ff7188","#7de0e8","#a9d77c","#ff9f70","#8ea9ff","#d5a5ff"];
+  const chosen=offices.filter(o=>selected.has(o.index));
+  const series=chosen.map((o,i)=>({name:o.office,values:o.m.map(m=>m[activeMetric==="turnover"?0:activeMetric==="gross"?1:3]),color:colors[i%colors.length]}));
+  document.getElementById("officeMetricCaption").textContent=metricName(activeMetric).toUpperCase()+" · ₽";
+  if(!series.length){
+    document.getElementById("officeChart").innerHTML='<div class="small-muted" style="padding:80px 20px;text-align:center">Выберите хотя бы один офис.</div>';
+    document.getElementById("officeLegend").innerHTML="";
+    return;
+  }
+  makeLineSvg(document.getElementById("officeChart"),series,{label:"Динамика выбранных офисов"});
+  renderOfficeLegend(series);
+  setText("selectedCount",`${selected.size} / 10`);
+}
+function renderPicker(){
+  const q=(document.getElementById("officeSearch").value||"").toLowerCase().trim();
+  const list=document.getElementById("officeList");
+  const items=[...offices].sort((a,b)=>b.totals.turnover-a.totals.turnover).filter(o=>(o.owner+" "+o.office).toLowerCase().includes(q));
+  list.innerHTML=items.map(o=>`<label class="office-option"><input type="checkbox" data-index="${o.index}" ${selected.has(o.index)?"checked":""}><span>${esc(o.office)}<small>${esc(o.owner)} · ${moneyM(o.totals.turnover)}</small></span></label>`).join("");
+  list.querySelectorAll("input").forEach(input=>{
+    input.addEventListener("change",()=>{
+      const i=Number(input.dataset.index);
+      if(input.checked){
+        if(selected.size>=10){input.checked=false;return;}
+        selected.add(i);
+      }else selected.delete(i);
+      renderOfficeChart();
+    });
+  });
+}
+function statusHtml(o){
+  if(o.manual)return '<span class="tag manual">ручной ввод</span>';
+  if(o.note.includes("Уволен"))return '<span class="tag fired">уволен</span>';
+  if(o.note.includes("Только Аксай"))return '<span class="tag partial">частично</span>';
+  if(o.note.includes("Нет сопоставленной"))return '<span class="tag fired">нет ноября</span>';
+  return '<span class="tag check">в источнике</span>';
+}
+function renderOfficeTable(){
+  const q=(document.getElementById("tableSearch").value||"").toLowerCase().trim();
+  const rows=[...offices].sort((a,b)=>((sortKey==="nov"?a.m[10][0]:a.totals[sortKey])-(sortKey==="nov"?b.m[10][0]:b.totals[sortKey]))*sortDir)
+    .filter(o=>(o.owner+" "+o.office).toLowerCase().includes(q));
+  document.getElementById("officeCount").textContent=`${rows.length} / ${offices.length} офисов`;
+  document.getElementById("officeTable").innerHTML=rows.map(o=>{
+    const nov=o.m[10][0];
+    const rowClass=o.manual?"manual-row":"";
+    return `<tr class="${rowClass}" data-index="${o.index}" title="${esc(o.note)}">
+      <td class="owner">${esc(o.owner)}</td>
+      <td class="office">${esc(o.office)}</td>
+      <td class="num">${moneyM(o.totals.turnover)}</td>
+      <td class="num">${moneyFull(o.totals.gross)}</td>
+      <td class="num">${moneyFull(o.totals.net)}</td>
+      <td class="num">${moneyM(nov)}</td>
+      <td>${statusHtml(o)}</td>
+    </tr>`;
+  }).join("");
+  document.querySelectorAll("#officeTable tr").forEach(tr=>{
+    tr.addEventListener("click",()=>{
+      const i=Number(tr.dataset.index);
+      selected.clear();selected.add(i);
+      renderPicker();renderOfficeChart();
+      document.getElementById("office-trends").scrollIntoView({behavior:"smooth",block:"start"});
+    });
+  });
+}
+function renderMonthTable(){
+  const rows=monthly.map((m,i)=>{
+    const prev=i?monthly[i-1].turnover:null;
+    const change=prev===null?null:(m.turnover/prev-1)*100;
+    const cls=change===null?"":change>=0?"positive":"negative";
+    return `<tr>
+      <td>${m.month}${i===8?' <span class="tag check">пик</span>':i===10?' <span class="tag partial">последний</span>':''}</td>
+      <td class="num">${moneyFull(m.turnover)}</td>
+      <td class="num">${moneyFull(m.gross)}</td>
+      <td class="num ${m.legal<0?'negative':'positive'}">${signedMoney(m.legal)}</td>
+      <td class="num">${moneyFull(m.net)}</td>
+      <td class="num ${cls}">${change===null?"—":pct(change)}</td>
+    </tr>`;
+  }).join("");
+  document.getElementById("monthTable").innerHTML=rows;
+}
+document.getElementById("metricTabs").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-metric]");if(!b)return;
+  activeMetric=b.dataset.metric;
+  document.querySelectorAll("#metricTabs button").forEach(x=>x.classList.toggle("active",x===b));
+  renderOfficeChart();
+});
+document.getElementById("officeSearch").addEventListener("input",renderPicker);
+document.getElementById("tableSearch").addEventListener("input",renderOfficeTable);
+document.getElementById("topOffices").addEventListener("click",()=>{
+  selected.clear();top8.forEach(o=>selected.add(o.index));renderPicker();renderOfficeChart();
+});
+document.getElementById("clearOffices").addEventListener("click",()=>{
+  selected.clear();renderPicker();renderOfficeChart();
+});
+document.querySelectorAll("thead button[data-sort]").forEach(b=>{
+  b.addEventListener("click",()=>{
+    const k=b.dataset.sort;
+    if(sortKey===k)sortDir*=-1;else{sortKey=k;sortDir=-1;}
+    document.querySelectorAll("thead button[data-sort]").forEach(x=>x.textContent=x.dataset.sort===sortKey?({"turnover":"Оборот YTD","gross":"Роялти до юр.","net":"Чистое роялти","nov":"Ноябрь"}[x.dataset.sort]+(sortDir===-1?" ↓":" ↑")):({"turnover":"Оборот YTD","gross":"Роялти до юр.","net":"Чистое роялти","nov":"Ноябрь"}[x.dataset.sort]));
+    renderOfficeTable();
+  });
+});
+function init(){
+  renderKpis();renderTurnoverChart();renderRoyaltyChart();renderInsights();
+  renderPicker();renderOfficeChart();renderOfficeTable();renderMonthTable();
+}
+init();
+</script>
+</body>
+</html>
